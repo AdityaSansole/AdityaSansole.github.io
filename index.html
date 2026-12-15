@@ -126,6 +126,38 @@
         .achievement-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
         .achievement-list li { display: flex; gap: 11px; color: #c4cbd2; font-size: 12px; }
         .achievement-list span { color: var(--green); font: 11px var(--mono); }
+        .credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .credential-card { padding: 21px; }
+        .credential-card .credential-label { margin: 0 0 11px; color: var(--cyan); font: 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+        .credential-card h3 { margin: 0; color: var(--text); font-size: 15px; line-height: 1.45; }
+        .credential-card p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+
+        .ask-ai-card { overflow: hidden; border: 1px solid #31423c; border-radius: 14px; background: linear-gradient(145deg, rgba(18, 24, 30, .98), rgba(13, 17, 23, .98)); box-shadow: 0 18px 48px rgba(0, 0, 0, .18); }
+        .ask-ai-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: rgba(17, 21, 29, .72); }
+        .ask-ai-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 12px var(--mono); }
+        .terminal-dots { display: flex; gap: 5px; }
+        .terminal-dots span { width: 7px; height: 7px; border-radius: 50%; background: #e58b83; }
+        .terminal-dots span:nth-child(2) { background: #e3c47b; }
+        .terminal-dots span:nth-child(3) { background: var(--green); }
+        .client-only-badge { padding: 5px 8px; border: 1px solid rgba(155, 228, 191, .24); border-radius: 999px; color: var(--green); font: 9px var(--mono); white-space: nowrap; }
+        .ask-ai-content { padding: 21px; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+        .ask-ai-intro { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+        .starter-questions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
+        .starter-question { padding: 8px 11px; border: 1px solid #2c3540; border-radius: 8px; background: #121821; color: #c6d0d5; font-size: 11px; text-align: left; cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+        .starter-question:hover { border-color: #50665d; background: #18201f; color: var(--green); }
+        .chat-log { display: grid; gap: 11px; max-height: 290px; overflow-y: auto; margin-bottom: 14px; padding: 14px; border: 1px solid #232c36; border-radius: 9px; background: #0b0f15; }
+        .chat-message { max-width: min(94%, 690px); padding: 10px 12px; border: 1px solid #27313b; border-radius: 9px; background: #121821; color: #cbd4da; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .chat-message[data-role="user"] { justify-self: end; border-color: rgba(148, 217, 232, .24); background: rgba(148, 217, 232, .07); color: var(--text); }
+        .chat-message[data-role="assistant"] { justify-self: start; }
+        .chat-message-label { display: block; margin-bottom: 4px; color: var(--green); font: 9px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+        .chat-message p { margin: 0; }
+        .chat-compose { display: flex; gap: 9px; }
+        .chat-input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 13px; border: 1px solid #2b3540; border-radius: 8px; background: #0c1118; color: var(--text); font: 12px var(--sans); }
+        .chat-input::placeholder { color: #77838e; }
+        .chat-send { flex: 0 0 auto; min-width: 78px; border: 1px solid var(--green); border-radius: 8px; background: var(--green); color: #101711; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+        .chat-send:hover { transform: translateY(-1px); background: #b4f0d0; }
+        .chat-footnote { margin: 10px 0 0; color: #78838e; font: 10px var(--mono); }
 
         .contact-section { padding-block: 76px 70px; border-top: 1px solid rgba(36, 43, 54, .75); }
         .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(23px, 5vw, 42px); border: 1px solid #31423c; border-radius: 14px; background: radial-gradient(ellipse at 90% 50%, rgba(87, 148, 117, .12), transparent 35%), var(--panel); }
@@ -166,6 +198,7 @@
             .hero-card { min-height: 250px; }
             .avatar { margin-top: 16px; }
             .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .credential-grid { grid-template-columns: 1fr; }
             .section { padding-block: 59px; }
         }
         @media (max-width: 560px) {
@@ -183,6 +216,11 @@
             .metric span { font-size: 9px; }
             .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
             .skills-grid, .projects-grid, .background-grid { grid-template-columns: 1fr; }
+            .credential-grid { grid-template-columns: 1fr; }
+            .ask-ai-topbar { align-items: flex-start; flex-direction: column; }
+            .ask-ai-content { padding: 15px; }
+            .chat-compose { align-items: stretch; }
+            .chat-send { min-width: 66px; padding-inline: 10px; }
             .timeline-card { padding: 18px; }
             .timeline-top { flex-direction: column; gap: 5px; }
             .contact-card { align-items: flex-start; flex-direction: column; }
@@ -287,6 +325,27 @@
             </div>
         </section>
 
+        <section class="section" id="credentials" aria-labelledby="credentials-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <div><p class="section-kicker">// RESEARCH & CREDENTIALS</p><h2 class="section-title" id="credentials-title">Research &amp; credentials</h2></div>
+                    <p class="section-note">Hands-on work spanning embedded systems research and cloud/GenAI engineering labs.</p>
+                </div>
+                <div class="credential-grid">
+                    <article class="credential-card">
+                        <p class="credential-label">IEEE-format research publication · 2025</p>
+                        <h3>Inductive Power Transfer (IPT) EV/Device Charging Pad</h3>
+                        <p>Co-authored a research paper on an inductive charging pad using LiDAR alignment detection and ESP32 relay switching.</p>
+                    </article>
+                    <article class="credential-card">
+                        <p class="credential-label">Google Cloud for Students · GenAI Engineering</p>
+                        <h3>Cloud AI, inference workflows &amp; agentic automation</h3>
+                        <p>Completed hands-on labs in LLM deployment, AMD ROCm/vLLM inference workflows, and agentic automation.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="projects">
             <div class="wrap">
                     <div class="section-head"><div><p class="section-kicker">// SELECTED WORK</p><h2 class="section-title">Selected projects</h2></div><p class="section-note">Document intelligence, private document search, and computer-vision monitoring.</p></div>
@@ -341,6 +400,93 @@
             </div>
         </section>
 
+                <section class="section" id="ask-ai" aria-labelledby="ask-ai-title">
+                        <div class="wrap">
+                                <div class="section-head">
+                                        <div><p class="section-kicker">// ASK AI ABOUT ADITYA</p><h2 class="section-title" id="ask-ai-title">A quick recruiter Q&amp;A</h2></div>
+                                        <p class="section-note">Explore my experience and projects with a small local matcher over portfolio facts.</p>
+                                </div>
+                                <div class="ask-ai-card">
+                                        <div class="ask-ai-topbar">
+                                                <div class="ask-ai-brand"><span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>aditya-portfolio / ask-ai</span></div>
+                                                <span class="client-only-badge">CLIENT-SIDE · NO API KEY</span>
+                                        </div>
+                                        <div class="ask-ai-content">
+                                                <p class="ask-ai-intro">Ask about my RAG architecture, engineering skills, internships, or work preferences.</p>
+                                                <div class="starter-questions" aria-label="Suggested questions">
+                                                        <button class="starter-question" type="button" data-question="Explain your RAG architecture">Explain your RAG architecture</button>
+                                                        <button class="starter-question" type="button" data-question="What backend frameworks do you use?">What backend frameworks do you use?</button>
+                                                        <button class="starter-question" type="button" data-question="Tell me about Gigowork internship">Tell me about Gigowork internship</button>
+                                                        <button class="starter-question" type="button" data-question="Are you open to relocation?">Are you open to relocation?</button>
+                                                </div>
+                                                <div class="chat-log" id="ai-chat-log" role="log" aria-live="polite" aria-relevant="additions">
+                                                        <div class="chat-message" data-role="assistant"><span class="chat-message-label">Portfolio assistant</span><p>I answer from the information on this portfolio. Try a suggested question or ask about a project, skill, or internship.</p></div>
+                                                </div>
+                                                <form class="chat-compose" id="ai-chat-form">
+                                                        <label class="visually-hidden" for="ai-chat-input">Ask a question about Aditya</label>
+                                                        <input class="chat-input" id="ai-chat-input" name="question" type="text" maxlength="240" placeholder="Ask a question…" autocomplete="off" required>
+                                                        <button class="chat-send" type="submit">Ask <span aria-hidden="true">↗</span></button>
+                                                </form>
+                                                <p class="chat-footnote">Local TF-IDF-style matching over portfolio facts · no network requests</p>
+                                        </div>
+                                </div>
+                                <script type="application/json" id="ai-knowledge-base">
+                                        [
+                                            {
+                                                "title": "RAG architecture overview",
+                                                "keywords": ["RAG architecture", "retrieval augmented generation", "FAISS", "embeddings", "document question answering", "local Ollama", "Groq"],
+                                                "answer": "There are two document-retrieval paths in my projects. Document AI ingests files, recursively chunks them, embeds chunks with Sentence Transformers, searches a per-user FAISS index, then sends retrieved context to Groq for a grounded answer. My local CLI RAG engine chunks local documents, embeds them, retrieves from FAISS, and uses Ollama with Llama 3.2 for offline inference. PaperPulse AI is a separate OCR-to-structured-JSON pipeline using Tesseract, Gemini/Groq routing, and Pydantic validation."
+                                            },
+                                            {
+                                                "title": "Backend frameworks and tools",
+                                                "keywords": ["backend frameworks", "Python", "FastAPI", "Flask", "Django", "REST APIs", "Pydantic", "SQLite", "MySQL", "n8n automation"],
+                                                "answer": "My backend toolkit includes Python, FastAPI, Flask, and Django. I build REST APIs, use Pydantic for validation, work with SQLite and MySQL, and have experience with n8n automation."
+                                            },
+                                            {
+                                                "title": "Gigowork Innovations internship",
+                                                "keywords": ["Gigowork", "internship", "Web Developer Intern", "FastAPI", "hospital", "appointments", "staff duty", "Prompt Pune", "Hybrid", "2026"],
+                                                "answer": "At Gigowork Innovations Pvt. Ltd. (Hybrid, Feb–Aug 2026), I worked as a Web Developer Intern. I developed FastAPI backend endpoints and responsive frontend modules for a hospital records, appointments, and staff-duty management web app; engineered REST integrations and database workflows; and managed technical documentation while coordinating developer community events including Prompt Pune."
+                                            },
+                                            {
+                                                "title": "Relocation and availability",
+                                                "keywords": ["relocation", "relocate", "open to opportunities", "work location", "remote", "onsite", "hybrid", "availability"],
+                                                "answer": "My portfolio does not specify a relocation preference, so I don’t want to guess. Please contact me to discuss location, hybrid, or remote requirements for a specific opportunity."
+                                            },
+                                            {
+                                                "title": "PaperPulse AI project",
+                                                "keywords": ["PaperPulse", "OCR", "invoice", "receipt", "identity document", "Tesseract", "Gemini", "Groq", "Pydantic", "JSON", "FastAPI"],
+                                                "answer": "PaperPulse AI turns unstructured invoices, receipts, and ID documents into validated JSON. Its pipeline is upload → Tesseract OCR preprocessing → Gemini/Groq prompt routing → Pydantic schema validation → JSON output. I implemented Pydantic retry loops for deterministic schema enforcement and asynchronous FastAPI REST endpoints."
+                                            },
+                                            {
+                                                "title": "Document AI secure RAG project",
+                                                "keywords": ["Document AI", "multi-user", "secure RAG", "FAISS", "all-MiniLM-L6-v2", "Flask", "CSRF", "authentication", "Pytest", "isolation", "Groq"],
+                                                "answer": "Document AI is a multi-user RAG app for private document Q&A. It recursively chunks ingested documents, creates all-MiniLM-L6-v2 embeddings, searches an isolated FAISS index per user, and uses Groq to answer from retrieved context. Security measures include hashed authentication, CSRF protection, per-user data isolation, and Pytest security/isolation checks."
+                                            },
+                                            {
+                                                "title": "Drone Security Analyst Agent",
+                                                "keywords": ["drone", "security analyst", "agent", "telemetry", "video frames", "sensor logs", "deterministic rules", "SQLite", "Groq VLM", "LangChain", "Streamlit", "anomaly"],
+                                                "answer": "The Drone Security Analyst combines a 37-frame telemetry stream with a deterministic rule engine, SQLite frame indexing, Groq VLM visual inspection, and a LangChain Q&A agent. The design pairs threshold-based alerts with visual scene reasoning and conversational follow-up queries."
+                                            },
+                                            {
+                                                "title": "Local Privacy-First RAG Engine",
+                                                "keywords": ["local RAG", "privacy", "offline", "Ollama", "Llama 3.2", "FAISS", "HuggingFace", "Sentence Transformers", "CLI", "top-k", "source citations", "CPU"],
+                                                "answer": "My Local Privacy-First RAG Engine is a zero-cloud document Q&A CLI: local documents → chunking → HuggingFace embeddings → local FAISS vector store → Ollama Llama 3.2 inference. It supports configurable top-k context and source citations. The project notes sub-second local semantic retrieval on CPU/consumer hardware."
+                                            },
+                                            {
+                                                "title": "Research and credentials",
+                                                "keywords": ["IEEE", "research", "publication", "IPT", "Inductive Power Transfer", "EV charging", "LiDAR", "ESP32", "Google Cloud", "students", "GenAI Engineering", "AMD ROCm", "vLLM", "agentic automation"],
+                                                "answer": "In 2025, I co-authored an IEEE-format research paper on an Inductive Power Transfer EV/device charging pad using LiDAR alignment detection and ESP32 relay switching. I also completed Google Cloud for Students and GenAI Engineering hands-on labs covering LLM deployment, AMD ROCm/vLLM inference workflows, and agentic automation."
+                                            },
+                                            {
+                                                "title": "Core technical skills",
+                                                "keywords": ["skills", "technology stack", "tech stack", "RAG Pipelines", "FAISS", "Sentence Transformers", "LangChain", "LangGraph", "Python", "FastAPI", "Flask", "Django", "Pydantic", "Pytest", "Pandas", "NumPy", "Scikit-learn", "C++", "JavaScript"],
+                                                "answer": "My strongest focus is Generative AI and RAG (FAISS, Sentence Transformers, LangChain, LangGraph, Ollama, Groq/Gemini APIs, prompt engineering, Tesseract OCR) and Python backend engineering (FastAPI, Flask, Django, REST APIs, Pydantic, SQLite, MySQL). I also use Pandas, NumPy, Scikit-learn, C++, JavaScript, Git/GitHub, and Pytest."
+                                            }
+                                        ]
+                                </script>
+                        </div>
+                </section>
+
         <section class="contact-section" id="contact">
             <div class="wrap">
                 <div class="contact-card">
@@ -358,6 +504,6 @@
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
     <footer class="wrap"><span>Built with care · Aditya Narayan Sansole · <span id="year"></span></span><span>MAHARASHTRA, INDIA</span></footer>
     <script src="contact-config.js?v=2"></script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

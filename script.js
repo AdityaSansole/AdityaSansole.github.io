@@ -171,3 +171,95 @@ if ("IntersectionObserver" in window && observedSections.length) {
 
 	observedSections.forEach((section) => activeSectionObserver.observe(section));
 }
+
+const knowledgeBaseElement = document.querySelector("#ai-knowledge-base");
+const chatForm = document.querySelector("#ai-chat-form");
+const chatInput = document.querySelector("#ai-chat-input");
+const chatLog = document.querySelector("#ai-chat-log");
+const starterQuestions = document.querySelectorAll(".starter-question");
+
+if (knowledgeBaseElement && chatForm && chatInput && chatLog) {
+	const stopWords = new Set([
+		"a", "about", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "how", "i", "in", "into", "is", "it", "me", "my", "of", "on", "or", "please", "tell", "that", "the", "to", "use", "what", "when", "where", "which", "who", "why", "with", "you", "your",
+	]);
+	const tokenize = (value) => (value.toLowerCase().match(/[a-z0-9+#.-]+/g) || [])
+		.filter((token) => token.length > 1 && !stopWords.has(token));
+
+	let knowledge = [];
+	try {
+		knowledge = JSON.parse(knowledgeBaseElement.textContent);
+	} catch {
+		knowledge = [];
+	}
+
+	const indexedKnowledge = knowledge.map((entry) => ({
+		...entry,
+		tokens: tokenize(`${entry.title} ${(entry.keywords || []).join(" ")} ${entry.answer}`),
+	}));
+	const documentFrequency = new Map();
+	indexedKnowledge.forEach(({ tokens }) => {
+		new Set(tokens).forEach((token) => documentFrequency.set(token, (documentFrequency.get(token) || 0) + 1));
+	});
+
+	const vectorize = (tokens) => {
+		const counts = new Map();
+		tokens.forEach((token) => counts.set(token, (counts.get(token) || 0) + 1));
+		const weights = new Map();
+		counts.forEach((count, token) => {
+			const frequency = documentFrequency.get(token) || 0;
+			const inverseDocumentFrequency = Math.log(1 + (indexedKnowledge.length + 1) / (frequency + 1)) + 1;
+			weights.set(token, (1 + Math.log(count)) * inverseDocumentFrequency);
+		});
+		const magnitude = Math.sqrt([...weights.values()].reduce((sum, weight) => sum + weight * weight, 0)) || 1;
+		weights.forEach((weight, token) => weights.set(token, weight / magnitude));
+		return weights;
+	};
+
+	const knowledgeVectors = indexedKnowledge.map((entry) => ({ entry, vector: vectorize(entry.tokens) }));
+	const appendChatMessage = (role, label, content) => {
+		const message = document.createElement("div");
+		message.className = "chat-message";
+		message.dataset.role = role;
+		const messageLabel = document.createElement("span");
+		messageLabel.className = "chat-message-label";
+		messageLabel.textContent = label;
+		const messageContent = document.createElement("p");
+		messageContent.textContent = content;
+		message.append(messageLabel, messageContent);
+		chatLog.append(message);
+		chatLog.scrollTop = chatLog.scrollHeight;
+	};
+
+	const answerQuestion = (question) => {
+		const queryVector = vectorize(tokenize(question));
+		const matches = knowledgeVectors.map(({ entry, vector }) => {
+			let similarity = 0;
+			queryVector.forEach((weight, token) => {
+				similarity += weight * (vector.get(token) || 0);
+			});
+			return { entry, similarity };
+		}).sort((first, second) => second.similarity - first.similarity);
+
+		if (!matches.length || matches[0].similarity < 0.08) {
+			return "I couldn't find that detail in the portfolio information I have. Try asking about a project, RAG, backend skills, an internship, research, or credentials.";
+		}
+		return `${matches[0].entry.answer}\n\nPortfolio topic: ${matches[0].entry.title}`;
+	};
+
+	const submitQuestion = (question) => {
+		const normalizedQuestion = question.trim();
+		if (!normalizedQuestion) return;
+		appendChatMessage("user", "You", normalizedQuestion);
+		appendChatMessage("assistant", "Portfolio assistant · local match", answerQuestion(normalizedQuestion));
+		chatInput.value = "";
+		chatInput.focus();
+	};
+
+	chatForm.addEventListener("submit", (event) => {
+		event.preventDefault();
+		submitQuestion(chatInput.value);
+	});
+	starterQuestions.forEach((button) => {
+		button.addEventListener("click", () => submitQuestion(button.dataset.question || button.textContent));
+	});
+}
