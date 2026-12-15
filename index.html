@@ -102,14 +102,23 @@
         .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         .project-card { display: flex; flex-direction: column; min-height: 270px; padding: 18px; transition: transform .2s ease, border-color .2s ease; }
         .project-card:hover { transform: translateY(-3px); border-color: #41544d; }
+        .project-preview { position: relative; display: grid; width: 100%; aspect-ratio: 16 / 9; place-items: center; overflow: hidden; margin-bottom: 17px; border: 1px solid #29313b; border-radius: 9px; background: radial-gradient(ellipse at 50% 120%, rgba(155, 228, 191, .13), transparent 58%), linear-gradient(145deg, #0d1117, #151d25); color: #a7b3bd; }
+        .project-preview::before, .project-preview::after { position: absolute; border: 1px solid rgba(155, 228, 191, .12); border-radius: 50%; content: ""; pointer-events: none; }
+        .project-preview::before { width: 52%; aspect-ratio: 1; }
+        .project-preview::after { width: 70%; aspect-ratio: 1; }
+        .preview-label { position: relative; z-index: 1; padding: 7px 10px; border: 1px solid rgba(155, 228, 191, .2); border-radius: 999px; background: rgba(11, 13, 18, .8); color: #c1d0c8; font: 10px var(--mono); text-align: center; }
         .project-icon { display: grid; place-items: center; width: 37px; height: 37px; margin-bottom: 18px; border: 1px solid rgba(155, 228, 191, .25); border-radius: 10px; background: rgba(155, 228, 191, .07); color: var(--green); font: 15px var(--mono); }
         .project-card p { margin: 8px 0 15px; color: var(--muted); font-size: 12px; }
         .project-card .tags { margin-top: auto; }
         .project-link { margin-top: 16px; color: var(--green); font-size: 11px; }
         .project-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
         .project-flow { margin: 0 0 14px; padding: 11px 12px; border: 1px solid #29313b; border-radius: 8px; background: #0e1218; color: #b7c8c0; font: 10px/1.7 var(--mono); }
+        .project-flow strong, .project-highlights strong { display: block; margin-bottom: 5px; color: var(--cyan); font: 10px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
         .project-proof { margin: 0 0 14px; color: var(--cyan); font-size: 11px; }
         .project-card .tags { margin-top: 0; }
+        .project-highlights { display: grid; gap: 7px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--muted); font-size: 11px; }
+        .project-highlights li { position: relative; padding-left: 14px; }
+        .project-highlights li::before { position: absolute; left: 0; color: var(--green); content: "↳"; }
         .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .education-card, .credential-card { padding: 20px; }
         .education-card .section-kicker { margin-bottom: 12px; }
@@ -283,35 +292,39 @@
                     <div class="section-head"><div><p class="section-kicker">// SELECTED WORK</p><h2 class="section-title">Selected projects</h2></div><p class="section-note">Document intelligence, private document search, and computer-vision monitoring.</p></div>
                 <div class="projects-grid">
                     <article class="project-card">
-                        <div class="project-icon" aria-hidden="true">01</div><h3>PaperPulse AI</h3>
-                        <p>Document intelligence for Indian identity documents and invoices. Extracts structured fields with OCR plus Gemini/Groq, then returns validated JSON through a web interface and FastAPI endpoints.</p>
-                        <p class="project-flow">Upload → OCR / LLM extraction → Pydantic validation → structured JSON</p>
-                        <p class="project-proof">Reported: 5–10 s per document · &gt;90% accuracy on clear images · up to 8 concurrent documents</p>
-                        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Tesseract</span><span class="tag">Gemini / Groq</span><span class="tag">Pydantic</span></div>
+                        <div class="project-preview" role="img" aria-label="PaperPulse AI demo media placeholder"><span class="preview-label">16:9 demo preview · add GIF or video</span></div>
+                        <div class="project-icon" aria-hidden="true">01</div><h3>PaperPulse AI · OCR &amp; LLM Document Intelligence</h3>
+                        <p>End-to-end document extraction pipeline that converts unstructured invoices, receipts, and ID documents into strictly validated JSON schemas.</p>
+                        <p class="project-flow"><strong>Architecture pipeline</strong>Upload → Tesseract OCR Preprocessing → Prompt Routing (Gemini/Groq) → Pydantic Schema Validation → JSON Output</p>
+                        <ul class="project-highlights"><li>Built deterministic schema enforcement with Pydantic retry loops to eliminate malformed JSON responses.</li><li>Exposed asynchronous REST endpoints through FastAPI.</li></ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Tesseract OCR</span><span class="tag">Gemini API</span><span class="tag">Groq API</span><span class="tag">Pydantic</span></div>
                         <div class="project-links"><a class="project-link" href="https://paperpulse-ai-axkdvf4mupbuwfwtbp69d9.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="project-link" href="https://github.com/AdityaSansole/paperpulse-ai" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
                     </article>
                     <article class="project-card">
-                        <div class="project-icon" aria-hidden="true">02</div><h3>Document AI · Secure RAG</h3>
-                        <p>Multi-user document Q&amp;A for PDF, DOCX, CSV, XLSX, TXT, and JSON. Answers are grounded in retrieved document context; users have isolated indexes and persistent chat history.</p>
-                        <p class="project-flow">Upload → chunk &amp; embed → per-user FAISS search → context-grounded answer</p>
-                        <p class="project-proof">Security: account-level index isolation · CSRF protection · upload limits · password hashing</p>
-                        <div class="tags"><span class="tag">Flask</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Groq</span><span class="tag">SQLite</span></div>
+                        <div class="project-preview" role="img" aria-label="Document AI demo media placeholder"><span class="preview-label">16:9 demo preview · add GIF or video</span></div>
+                        <div class="project-icon" aria-hidden="true">02</div><h3>Document AI · Multi-User Secure RAG System</h3>
+                        <p>Multi-tenant Retrieval-Augmented Generation web application allowing users to query private documents with strict user-level data isolation.</p>
+                        <p class="project-flow"><strong>Architecture pipeline</strong>PDF/Doc Ingestion → Recursive Chunking → all-MiniLM-L6-v2 Embeddings → Per-User FAISS Index → Groq LLM Grounded Answer</p>
+                        <ul class="project-highlights"><li>Implemented isolated per-user FAISS vector stores, hashed authentication, and CSRF protection.</li><li>Added automated security and data-isolation tests using Pytest.</li></ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Groq API</span><span class="tag">SQLite</span><span class="tag">Pytest</span></div>
                         <div class="project-links"><a class="project-link" href="https://document-ai-m7thavf5yobe64toalgfwk.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Document-_ai" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
                     </article>
                     <article class="project-card">
-                        <div class="project-icon" aria-hidden="true">03</div><h3>Drone Security Analyst</h3>
-                        <p>Monitoring prototype for simulated drone video and telemetry. Combines model-assisted scene descriptions with deterministic safety rules, incident grouping, searchable event history, and a tool-calling analyst.</p>
-                        <p class="project-flow">Frames + telemetry → scene/entity analysis → deterministic rules → SQLite incidents → cited Q&amp;A</p>
-                        <p class="project-proof">Benchmark reported 1,473 frames/s after stale-entity eviction (project benchmark).</p>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">SQLite</span><span class="tag">Groq</span><span class="tag">LangChain tools</span></div>
+                        <div class="project-preview" role="img" aria-label="Drone Security Analyst demo media placeholder"><span class="preview-label">16:9 demo preview · add GIF or video</span></div>
+                        <div class="project-icon" aria-hidden="true">03</div><h3>Drone Security Analyst Agent</h3>
+                        <p>Multimodal telemetry and visual security monitoring agent that detects anomalies across aerial drone video frames and sensor logs.</p>
+                        <p class="project-flow"><strong>Architecture pipeline</strong>37-Frame Telemetry Stream → Deterministic Rule Engine → SQLite Frame Indexing → Groq VLM Visual Inspection → LangChain Q&amp;A Agent</p>
+                        <ul class="project-highlights"><li>Combines low-latency deterministic threshold alerts with Vision-Language Model scene reasoning.</li><li>Supports conversational follow-up queries over indexed frames and telemetry.</li></ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">Groq VLM</span><span class="tag">SQLite</span><span class="tag">Streamlit</span></div>
                         <div class="project-links"><a class="project-link" href="https://drone-security-analyst-1-wouqzxx6tk7qzjcx5gaj6f.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Drone-security-analyst-1" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
                     </article>
                     <article class="project-card">
-                        <div class="project-icon" aria-hidden="true">04</div><h3>Local FAISS RAG · Ollama</h3>
-                        <p>A local command-line retrieval-augmented generation app. FAISS semantic retrieval and Sentence Transformer embeddings find relevant text for answers generated with the locally run Llama 3.2 model.</p>
-                        <p class="project-flow">Local documents → embeddings → FAISS retrieval → Ollama · Llama 3.2</p>
-                        <p class="project-proof">Designed to run locally without sending prompts to a hosted LLM API.</p>
-                        <div class="tags"><span class="tag">Python</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Ollama</span></div>
+                        <div class="project-preview" role="img" aria-label="Local RAG CLI demo media placeholder"><span class="preview-label">16:9 demo preview · add GIF or video</span></div>
+                        <div class="project-icon" aria-hidden="true">04</div><h3>Local Privacy-First RAG Engine</h3>
+                        <p>Zero-cloud, offline document question-answering engine designed for sensitive local knowledge bases without external API dependencies.</p>
+                        <p class="project-flow"><strong>Architecture pipeline</strong>Local Docs → Chunking → HuggingFace Embeddings → Local FAISS Vector Store → Ollama Llama 3.2 Inference</p>
+                        <ul class="project-highlights"><li>Supports configurable top-k context windows and source citations.</li><li>Sub-second local semantic retrieval on CPU/consumer hardware (project benchmark).</li></ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Ollama (Llama 3.2)</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">CLI</span></div>
                         <div class="project-links"><a class="project-link" href="https://github.com/AdityaSansole/FAISS_RAG_Chat" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
                     </article>
                 </div>
