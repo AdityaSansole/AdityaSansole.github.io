@@ -172,6 +172,26 @@ if ("IntersectionObserver" in window && observedSections.length) {
 	observedSections.forEach((section) => activeSectionObserver.observe(section));
 }
 
+const askAiWidget = document.querySelector("#ask-ai");
+const askAiToggle = document.querySelector("#ask-ai-toggle");
+const askAiPanel = document.querySelector("#ask-ai-panel");
+const askAiClose = document.querySelector("#ask-ai-close");
+const setAskAiOpen = (isOpen) => {
+	if (!askAiWidget || !askAiToggle || !askAiPanel) return;
+	askAiWidget.classList.toggle("is-open", isOpen);
+	askAiToggle.setAttribute("aria-expanded", String(isOpen));
+	askAiPanel.setAttribute("aria-hidden", String(!isOpen));
+	if (isOpen) document.querySelector("#ai-chat-input")?.focus();
+	else askAiToggle.focus();
+};
+askAiToggle?.addEventListener("click", () => {
+	setAskAiOpen(askAiToggle.getAttribute("aria-expanded") !== "true");
+});
+askAiClose?.addEventListener("click", () => setAskAiOpen(false));
+document.addEventListener("keydown", (event) => {
+	if (event.key === "Escape" && askAiWidget?.classList.contains("is-open")) setAskAiOpen(false);
+});
+
 const knowledgeBaseElement = document.querySelector("#ai-knowledge-base");
 const chatForm = document.querySelector("#ai-chat-form");
 const chatInput = document.querySelector("#ai-chat-input");

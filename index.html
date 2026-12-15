@@ -132,6 +132,24 @@
         .credential-card h3 { margin: 0; color: var(--text); font-size: 15px; line-height: 1.45; }
         .credential-card p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 
+        #ask-ai.ask-ai-widget { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: min(390px, calc(100vw - 32px)); padding: 0; border: 0; }
+        #ask-ai .wrap { width: 100%; margin: 0; }
+        .ask-ai-launcher { display: flex; align-items: center; gap: 10px; min-height: 52px; margin-left: auto; padding: 0 17px; border: 1px solid var(--green); border-radius: 999px; background: var(--green); color: #101711; font-size: 13px; font-weight: 750; box-shadow: 0 10px 32px rgba(0, 0, 0, .38); cursor: pointer; }
+        .ask-ai-launcher:hover { background: #b4f0d0; }
+        .ask-ai-launcher-icon { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid rgba(16, 23, 17, .3); border-radius: 50%; font-size: 16px; }
+        .ask-ai-panel { display: none; max-height: min(660px, calc(100dvh - 100px)); margin-bottom: 12px; overflow: auto; border: 1px solid #31423c; border-radius: 14px; background: #0d1117; box-shadow: 0 22px 70px rgba(0, 0, 0, .55); }
+        #ask-ai.is-open .ask-ai-panel { display: block; }
+        #ask-ai .section-head { display: block; margin: 0; padding: 17px 19px 13px; }
+        #ask-ai .section-head .section-kicker { margin: 0 0 5px; font-size: 9px; }
+        #ask-ai h2.section-title { font-size: 21px; }
+        #ask-ai .section-note { margin-top: 6px; font-size: 11px; }
+        #ask-ai .ask-ai-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+        #ask-ai .ask-ai-topbar { padding: 12px 16px; }
+        #ask-ai .ask-ai-content { padding: 15px; }
+        #ask-ai .chat-log { max-height: min(220px, 30dvh); }
+        .ask-ai-close { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 7px; background: #121821; color: var(--text); font-size: 17px; line-height: 1; cursor: pointer; }
+        .ask-ai-topbar-actions { display: flex; align-items: center; gap: 8px; }
+
         .ask-ai-card { overflow: hidden; border: 1px solid #31423c; border-radius: 14px; background: linear-gradient(145deg, rgba(18, 24, 30, .98), rgba(13, 17, 23, .98)); box-shadow: 0 18px 48px rgba(0, 0, 0, .18); }
         .ask-ai-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: rgba(17, 21, 29, .72); }
         .ask-ai-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 12px var(--mono); }
@@ -221,6 +239,8 @@
             .ask-ai-content { padding: 15px; }
             .chat-compose { align-items: stretch; }
             .chat-send { min-width: 66px; padding-inline: 10px; }
+            #ask-ai.ask-ai-widget { right: 12px; bottom: 12px; width: min(390px, calc(100vw - 24px)); }
+            .ask-ai-panel { max-height: calc(100dvh - 82px); }
             .timeline-card { padding: 18px; }
             .timeline-top { flex-direction: column; gap: 5px; }
             .contact-card { align-items: flex-start; flex-direction: column; }
@@ -400,7 +420,11 @@
             </div>
         </section>
 
-                <section class="section" id="ask-ai" aria-labelledby="ask-ai-title">
+                <section id="ask-ai" class="ask-ai-widget" aria-labelledby="ask-ai-title">
+                        <button class="ask-ai-launcher" id="ask-ai-toggle" type="button" aria-expanded="false" aria-controls="ask-ai-panel">
+                                <span class="ask-ai-launcher-icon" aria-hidden="true">?</span><span>Ask about my work</span>
+                        </button>
+                        <div class="ask-ai-panel" id="ask-ai-panel" aria-hidden="true">
                         <div class="wrap">
                                 <div class="section-head">
                                         <div><p class="section-kicker">// ASK AI ABOUT ADITYA</p><h2 class="section-title" id="ask-ai-title">A quick recruiter Q&amp;A</h2></div>
@@ -409,7 +433,7 @@
                                 <div class="ask-ai-card">
                                         <div class="ask-ai-topbar">
                                                 <div class="ask-ai-brand"><span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>aditya-portfolio / ask-ai</span></div>
-                                                <span class="client-only-badge">CLIENT-SIDE · NO API KEY</span>
+                                                <div class="ask-ai-topbar-actions"><span class="client-only-badge">CLIENT-SIDE · NO API KEY</span><button class="ask-ai-close" id="ask-ai-close" type="button" aria-label="Close recruiter Q&amp;A">&times;</button></div>
                                         </div>
                                         <div class="ask-ai-content">
                                                 <p class="ask-ai-intro">Ask about my RAG architecture, engineering skills, internships, or work preferences.</p>
@@ -485,6 +509,7 @@
                                         ]
                                 </script>
                         </div>
+                        </div>
                 </section>
 
         <section class="contact-section" id="contact">
@@ -504,6 +529,6 @@
     <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
     <footer class="wrap"><span>Built with care · Aditya Narayan Sansole · <span id="year"></span></span><span>MAHARASHTRA, INDIA</span></footer>
     <script src="contact-config.js?v=2"></script>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>
