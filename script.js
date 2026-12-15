@@ -48,31 +48,20 @@ function createContactLink({ label, href, icon, className = "contact-method", ex
 	return link;
 }
 
-if (contact && contactMethods && contactSocials) {
-	const emailHref = `mailto:${contact.email}?subject=${encodeURIComponent("Website Inquiry")}`;
-	const heroEmail = document.querySelector("#hero-email-link");
-	if (heroEmail) heroEmail.href = emailHref;
-
-	contactMethods.append(
-		createContactLink({ label: contact.email, href: emailHref, icon: "email" }),
-		createContactLink({ label: `Call ${contact.phoneDisplay}`, href: `tel:${contact.phoneDial}`, icon: "phone" }),
-	);
-
-	const copyButton = document.createElement("button");
-	copyButton.type = "button";
-	copyButton.className = "contact-method copy-phone";
-	copyButton.setAttribute("aria-label", `Copy phone number ${contact.phoneDisplay}`);
-	copyButton.innerHTML = `${contactIcons.copy}<span>Copy number</span>`;
-	contactMethods.append(copyButton);
-
-	const copyPhoneNumber = async () => {
+function createCopyButton({ label, value, icon, successMessage }) {
+	const button = document.createElement("button");
+	button.type = "button";
+	button.className = "contact-method copy-value";
+	button.setAttribute("aria-label", `Copy ${label}`);
+	button.innerHTML = `${contactIcons[icon]}<span>Copy ${label}</span>`;
+	button.addEventListener("click", async () => {
 		if (copyStatus) copyStatus.textContent = "";
 		try {
 			if (navigator.clipboard && window.isSecureContext) {
-				await navigator.clipboard.writeText(contact.phoneDisplay);
+				await navigator.clipboard.writeText(value);
 			} else {
 				const temporaryInput = document.createElement("textarea");
-				temporaryInput.value = contact.phoneDisplay;
+				temporaryInput.value = value;
 				temporaryInput.setAttribute("readonly", "");
 				temporaryInput.style.position = "fixed";
 				temporaryInput.style.opacity = "0";
@@ -82,12 +71,25 @@ if (contact && contactMethods && contactSocials) {
 				temporaryInput.remove();
 				if (!copied) throw new Error("Clipboard copy was not permitted");
 			}
-			if (copyStatus) copyStatus.textContent = "Copied!";
+			if (copyStatus) copyStatus.textContent = successMessage;
 		} catch {
-			if (copyStatus) copyStatus.textContent = "Couldn’t copy automatically. Please select the phone number and copy it.";
+			if (copyStatus) copyStatus.textContent = `Couldn’t copy ${label.toLowerCase()} automatically. Please select it and copy it.`;
 		}
-	};
-	copyButton.addEventListener("click", copyPhoneNumber);
+	});
+	return button;
+}
+
+if (contact && contactMethods && contactSocials) {
+	const emailHref = `mailto:${contact.email}?subject=${encodeURIComponent("Website Inquiry")}`;
+	const heroEmail = document.querySelector("#hero-email-link");
+	if (heroEmail) heroEmail.href = emailHref;
+
+	contactMethods.append(
+		createContactLink({ label: contact.email, href: emailHref, icon: "email" }),
+		createContactLink({ label: `Call ${contact.phoneDisplay}`, href: `tel:${contact.phoneDial}`, icon: "phone" }),
+		createCopyButton({ label: "email address", value: contact.email, icon: "copy", successMessage: "Email copied!" }),
+		createCopyButton({ label: "phone number", value: contact.phoneDisplay, icon: "copy", successMessage: "Phone number copied!" }),
+	);
 
 	[
 		{ label: "GitHub", href: contact.profiles.github, icon: "github" },

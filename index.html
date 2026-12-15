@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0d12">
-    <meta name="description" content="Aditya Narayan Sansole — AI/ML and data professional building document intelligence, RAG, and data analysis applications.">
-    <title>Aditya Narayan Sansole — Data & AI/ML Developer</title>
+    <meta name="description" content="Aditya Narayan Sansole — AI engineer building RAG systems, document intelligence applications, and Python APIs.">
+    <title>Aditya Narayan Sansole — AI Engineer</title>
     <style>
         :root {
             color-scheme: dark;
@@ -64,13 +64,13 @@
         .button-primary { border-color: var(--green); background: var(--green); color: #101711; }
         .button-primary:hover { background: #b4f0d0; }
         .button-arrow { font-size: 17px; line-height: 1; }
-        .hero-card { position: relative; overflow: hidden; min-height: 297px; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, rgba(22, 30, 37, .98), rgba(15, 19, 26, .95)); box-shadow: 0 22px 65px rgba(0, 0, 0, .22); }
+        .hero-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; min-height: 297px; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, rgba(22, 30, 37, .98), rgba(15, 19, 26, .95)); box-shadow: 0 22px 65px rgba(0, 0, 0, .22); }
         .hero-card::after { position: absolute; right: -44px; bottom: -96px; width: 210px; height: 210px; border: 1px solid rgba(155, 228, 191, .16); border-radius: 50%; box-shadow: 0 0 0 25px rgba(155, 228, 191, .025), 0 0 0 52px rgba(155, 228, 191, .02); content: ""; }
         .card-label { margin: 0; color: var(--muted); font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-        .avatar { display: block; width: 104px; height: 128px; margin: 23px 0 17px; border: 1px solid rgba(155, 228, 191, .44); border-radius: 18px; background: linear-gradient(145deg, #253c36, #15211f 70%); color: var(--green); object-fit: cover; object-position: center 22%; }
+        .avatar { display: block; width: 112px; height: 112px; margin: 19px 0 15px; border: 2px solid rgba(155, 228, 191, .52); border-radius: 50%; background: #18201f; color: var(--green); object-fit: cover; object-position: center 20%; }
         .hero-card h2 { margin: 0; font-size: 20px; letter-spacing: -.035em; }
         .hero-card p:last-of-type { position: relative; z-index: 1; margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-        .card-status { position: absolute; right: 21px; bottom: 23px; z-index: 1; display: flex; align-items: center; gap: 8px; color: #b9c9bf; font: 11px var(--mono); }
+        .card-status { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; margin-top: 14px; color: #b9c9bf; font: 11px var(--mono); }
 
         .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
         .metric { padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: rgba(17, 21, 29, .72); }
@@ -106,6 +106,10 @@
         .project-card p { margin: 8px 0 15px; color: var(--muted); font-size: 12px; }
         .project-card .tags { margin-top: auto; }
         .project-link { margin-top: 16px; color: var(--green); font-size: 11px; }
+        .project-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+        .project-flow { margin: 0 0 14px; padding: 11px 12px; border: 1px solid #29313b; border-radius: 8px; background: #0e1218; color: #b7c8c0; font: 10px/1.7 var(--mono); }
+        .project-proof { margin: 0 0 14px; color: var(--cyan); font-size: 11px; }
+        .project-card .tags { margin-top: 0; }
         .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .education-card, .credential-card { padding: 20px; }
         .education-card .section-kicker { margin-bottom: 12px; }
@@ -125,7 +129,7 @@
         .contact-method:hover, .social-link:hover { transform: translateY(-2px); border-color: #50665d; background: #18201f; color: var(--green); }
         .contact-method svg, .social-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
         .contact-socials { display: flex; flex-wrap: wrap; gap: 8px; }
-        .copy-phone { cursor: pointer; }
+        .copy-value { cursor: pointer; }
         .copy-status { min-height: 18px; margin: -10px 0 0; color: var(--green); font-size: 11px; }
         .reveal-on-scroll { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
         .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
@@ -179,9 +183,9 @@
             <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
-                <a class="nav-contact" href="Aditya_Sansole_Resume101.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
+                <a href="#experience">Experience</a>
+                <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
             </div>
         </nav>
     </header>
@@ -189,14 +193,13 @@
     <main>
         <section class="hero wrap" id="home" aria-labelledby="hero-title">
             <div>
-                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Data science · AI/ML · Python development</p>
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI ENGINEER · RAG & LLM SYSTEMS · PYTHON BACKENDS</p>
                 <h1 id="hero-title">Aditya Narayan <span>Sansole.</span></h1>
-                <p class="hero-role">I build practical data and AI applications.</p>
-                <p class="hero-copy">Electronics & Telecommunication Engineering graduate with hands-on experience in Python data analysis, backend APIs, and generative AI. I’ve built document intelligence and RAG applications and enjoy turning complex data into useful, dependable tools.</p>
+                <p class="hero-role">I build production-minded RAG pipelines, document intelligence APIs, and applied AI systems.</p>
+                <p class="hero-copy">AI-focused developer with hands-on experience building document intelligence and retrieval-augmented applications, Python APIs, and data tools. I enjoy taking systems from ingestion and retrieval through to useful, structured outputs—with attention to security, validation, and practical deployment.</p>
                 <div class="hero-actions">
-                    <a class="button button-primary" id="hero-email-link" href="#contact">Get in touch <span class="button-arrow" aria-hidden="true">↗</span></a>
-                    <a class="button" href="#projects">View my work <span class="button-arrow" aria-hidden="true">↓</span></a>
-                    <a class="button" href="Aditya_Sansole_Resume101.pdf" target="_blank" rel="noreferrer">View résumé <span class="button-arrow" aria-hidden="true">↗</span></a>
+                    <a class="button button-primary" href="#projects">View AI projects <span class="button-arrow" aria-hidden="true">↓</span></a>
+                    <a class="button" href="Aditya_Sansole_Resume101.pdf" download>Download résumé <span class="button-arrow" aria-hidden="true">↓</span></a>
                 </div>
                 <div class="metrics" aria-label="Portfolio highlights">
                     <div class="metric"><strong>3</strong><span>Internship experiences</span></div>
@@ -208,7 +211,7 @@
                 <p class="card-label">A little about me</p>
                 <img class="avatar" src="my%20img.png" alt="Portrait of Aditya Narayan Sansole" width="104" height="128">
                 <h2>Aditya Narayan Sansole</h2>
-                <p>Data & AI/ML developer · Maharashtra, India</p>
+                <p>AI engineer · Maharashtra, India</p>
                 <div class="card-status"><span class="status-dot" aria-hidden="true"></span> Available for opportunities</div>
             </aside>
         </section>
@@ -219,7 +222,7 @@
                     <div><p class="section-kicker">// ABOUT ME</p><h2 class="section-title">Curious by nature. Builder by choice.</h2></div>
                     <p class="section-note">An engineering graduate exploring data science, applied machine learning, and generative AI.</p>
                 </div>
-                <p class="hero-copy">My experience spans exploratory data analysis, REST API development, and training-program coordination. Recently, I’ve focused on document AI: combining OCR, language models, embeddings, and vector search to build applications that help people find and structure information. I’m seeking opportunities in data science, data analytics, or AI/ML engineering.</p>
+                <p class="hero-copy">My experience spans exploratory data analysis, REST API development, and training-program coordination. Recently, I’ve focused on document AI: combining OCR, language models, embeddings, and vector search to build applications that help people find and structure information. I’m focused on AI engineering roles building retrieval, LLM, and Python backend systems.</p>
             </div>
         </section>
 
@@ -227,10 +230,10 @@
             <div class="wrap">
                     <div class="section-head"><div><p class="section-kicker">// TOOLKIT</p><h2 class="section-title">Skills & technologies</h2></div><p class="section-note">Tools and methods used across my data, AI, and backend projects.</p></div>
                 <div class="skills-grid">
-                    <article class="skill-card"><h3>languages & data science</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">EDA</span><span class="tag">Statistical testing</span></div></article>
                     <article class="skill-card"><h3>generative ai & retrieval</h3><div class="tags"><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">LangChain</span><span class="tag">Ollama · Llama 3.2</span><span class="tag">Prompt engineering</span><span class="tag">OpenAI & Anthropic APIs</span></div></article>
-                    <article class="skill-card"><h3>backend & data engineering</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">REST APIs</span><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">JSON</span></div></article>
-                    <article class="skill-card"><h3>visualization & developer tools</h3><div class="tags"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Folium</span><span class="tag">Streamlit</span><span class="tag">Git & GitHub</span><span class="tag">Postman</span><span class="tag">Pytest</span><span class="tag">Jupyter</span></div></article>
+                    <article class="skill-card"><h3>backend & APIs</h3><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">REST APIs</span><span class="tag">Pydantic</span><span class="tag">MySQL</span><span class="tag">SQLite</span></div></article>
+                    <article class="skill-card"><h3>machine learning & data</h3><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SQL</span><span class="tag">Feature engineering</span><span class="tag">Statistical testing</span></div></article>
+                    <article class="skill-card"><h3>visualization & developer tools</h3><div class="tags"><span class="tag">Streamlit</span><span class="tag">Git & GitHub</span><span class="tag">Postman</span><span class="tag">Pytest</span><span class="tag">Jupyter</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div></article>
                 </div>
             </div>
         </section>
@@ -240,19 +243,24 @@
                     <div class="section-head"><div><p class="section-kicker">// EXPERIENCE</p><h2 class="section-title">Internships & experience</h2></div><p class="section-note">Data analysis, software development, and training-program support.</p></div>
                 <div class="timeline">
                     <article class="timeline-card">
+                        <div class="timeline-top"><div><h3>Web Developer Intern · Gigowork Innovations</h3><p class="timeline-company">Web development · FastAPI backend and frontend features</p></div><span class="date">INTERNSHIP</span></div>
+                        <ul><li>Contributed to FastAPI backend development and frontend features for web applications.</li><li>Worked across API and user-interface layers to support end-to-end product functionality.</li></ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Frontend</span><span class="tag">REST APIs</span></div>
+                    </article>
+                    <article class="timeline-card">
                         <div class="timeline-top"><div><h3>Data Analysis Intern · Cognifyz Technologies</h3><p class="timeline-company">Data analysis internship</p></div><span class="date">OCT 2025 — NOV 2025</span></div>
                         <ul><li>Cleaned and standardized datasets with Python and Pandas, reducing data-preparation time by approximately 60%.</li><li>Performed exploratory analysis on restaurant ratings, pricing, delivery, distributions, anomalies, and correlations.</li><li>Created Matplotlib and Seaborn visualizations to communicate metric summaries and findings.</li></ul>
                         <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
                     </article>
                     <article class="timeline-card">
-                        <div class="timeline-top"><div><h3>Training Program Intern · DBATU Forum of Innovation, Incubation & Enterprise</h3><p class="timeline-company">Training coordination, records, and reporting</p></div><span class="date">MAY 2025 — NOV 2025</span></div>
-                        <ul><li>Coordinated training logistics with trainers and participants, including venues, equipment, and materials.</li><li>Maintained attendance, feedback records, and the centre’s internal database.</li><li>Analyzed participant feedback and prepared program reports and improvement recommendations.</li></ul>
-                        <div class="tags"><span class="tag">Program coordination</span><span class="tag">Data reporting</span><span class="tag">Feedback analysis</span></div>
-                    </article>
-                    <article class="timeline-card">
                         <div class="timeline-top"><div><h3>Software Developer Intern · Millionminds</h3><p class="timeline-company">Backend and database development</p></div><span class="date">NOV 2024 — DEC 2024</span></div>
                         <ul><li>Designed normalized MySQL schemas to support data integrity and efficient querying.</li><li>Implemented backend API routing and optimized queries for REST-based data exchange.</li></ul>
                         <div class="tags"><span class="tag">MySQL</span><span class="tag">REST APIs</span><span class="tag">Backend development</span></div>
+                    </article>
+                    <article class="timeline-card">
+                        <div class="timeline-top"><div><h3>Training Program Intern · DBATU Forum of Innovation, Incubation & Enterprise</h3><p class="timeline-company">Training coordination, records, and reporting</p></div><span class="date">MAY 2025 — NOV 2025</span></div>
+                        <ul><li>Coordinated training logistics with trainers and participants, including venues, equipment, and materials.</li><li>Maintained attendance, feedback records, and the centre’s internal database.</li><li>Analyzed participant feedback and prepared program reports and improvement recommendations.</li></ul>
+                        <div class="tags"><span class="tag">Program coordination</span><span class="tag">Data reporting</span><span class="tag">Feedback analysis</span></div>
                     </article>
                 </div>
             </div>
@@ -262,10 +270,38 @@
             <div class="wrap">
                     <div class="section-head"><div><p class="section-kicker">// SELECTED WORK</p><h2 class="section-title">Selected projects</h2></div><p class="section-note">Document intelligence, private document search, and computer-vision monitoring.</p></div>
                 <div class="projects-grid">
-                      <article class="project-card"><div class="project-icon" aria-hidden="true">01</div><h3>PaperPulse AI</h3><p>Document intelligence platform that combines OCR and language models to extract structured data from Indian identity documents and invoices. Includes asynchronous FastAPI endpoints and a web upload/review interface.</p><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Tesseract OCR</span><span class="tag">Gemini / Groq</span></div><a class="project-link" href="https://paperpulse-ai-axkdvf4mupbuwfwtbp69d9.streamlit.app/" target="_blank" rel="noreferrer">Live Streamlit app ↗</a><a class="project-link" href="https://github.com/AdityaSansole/paperpulse-ai" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
-                      <article class="project-card"><div class="project-icon" aria-hidden="true">02</div><h3>Document AI · Secure RAG</h3><p>Multi-user document Q&A for PDF, DOCX, CSV, XLSX, TXT, and JSON. Uses per-user FAISS indexes and grounded retrieval, with protected sessions, CSRF safeguards, and persistent chat history.</p><div class="tags"><span class="tag">Flask</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Groq</span><span class="tag">SQLite</span></div><a class="project-link" href="https://document-ai-m7thavf5yobe64toalgfwk.streamlit.app/" target="_blank" rel="noreferrer">Live Streamlit app ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Document-_ai" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
-                      <article class="project-card"><div class="project-icon" aria-hidden="true">03</div><h3>Drone Security Analyst</h3><p>Security monitoring prototype that analyzes simulated frames and telemetry, tracks entities, groups alerts into incidents, and supports searchable event history and follow-up questions.</p><div class="tags"><span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">Streamlit</span><span class="tag">SQLite</span></div><a class="project-link" href="https://drone-security-analyst-1-wouqzxx6tk7qzjcx5gaj6f.streamlit.app/" target="_blank" rel="noreferrer">Live Streamlit app ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Drone-security-analyst-1" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
-                    <article class="project-card"><div class="project-icon" aria-hidden="true">04</div><h3>Restaurant Data Analysis</h3><p>Exploratory analysis of a global restaurant dataset to uncover market trends, customer ratings, pricing patterns, and chain performance using Python visualizations.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div><a class="project-link" href="https://github.com/AdityaSansole/Cognifyz_Data-Analysis_Internship" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
+                    <article class="project-card">
+                        <div class="project-icon" aria-hidden="true">01</div><h3>PaperPulse AI</h3>
+                        <p>Document intelligence for Indian identity documents and invoices. Extracts structured fields with OCR plus Gemini/Groq, then returns validated JSON through a web interface and FastAPI endpoints.</p>
+                        <p class="project-flow">Upload → OCR / LLM extraction → Pydantic validation → structured JSON</p>
+                        <p class="project-proof">Reported: 5–10 s per document · &gt;90% accuracy on clear images · up to 8 concurrent documents</p>
+                        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Tesseract</span><span class="tag">Gemini / Groq</span><span class="tag">Pydantic</span></div>
+                        <div class="project-links"><a class="project-link" href="https://paperpulse-ai-axkdvf4mupbuwfwtbp69d9.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="project-link" href="https://github.com/AdityaSansole/paperpulse-ai" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-icon" aria-hidden="true">02</div><h3>Document AI · Secure RAG</h3>
+                        <p>Multi-user document Q&amp;A for PDF, DOCX, CSV, XLSX, TXT, and JSON. Answers are grounded in retrieved document context; users have isolated indexes and persistent chat history.</p>
+                        <p class="project-flow">Upload → chunk &amp; embed → per-user FAISS search → context-grounded answer</p>
+                        <p class="project-proof">Security: account-level index isolation · CSRF protection · upload limits · password hashing</p>
+                        <div class="tags"><span class="tag">Flask</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Groq</span><span class="tag">SQLite</span></div>
+                        <div class="project-links"><a class="project-link" href="https://document-ai-m7thavf5yobe64toalgfwk.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Document-_ai" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-icon" aria-hidden="true">03</div><h3>Drone Security Analyst</h3>
+                        <p>Monitoring prototype for simulated drone video and telemetry. Combines model-assisted scene descriptions with deterministic safety rules, incident grouping, searchable event history, and a tool-calling analyst.</p>
+                        <p class="project-flow">Frames + telemetry → scene/entity analysis → deterministic rules → SQLite incidents → cited Q&amp;A</p>
+                        <p class="project-proof">Benchmark reported 1,473 frames/s after stale-entity eviction (project benchmark).</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">SQLite</span><span class="tag">Groq</span><span class="tag">LangChain tools</span></div>
+                        <div class="project-links"><a class="project-link" href="https://drone-security-analyst-1-wouqzxx6tk7qzjcx5gaj6f.streamlit.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Drone-security-analyst-1" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-icon" aria-hidden="true">04</div><h3>Local FAISS RAG · Ollama</h3>
+                        <p>A local command-line retrieval-augmented generation app. FAISS semantic retrieval and Sentence Transformer embeddings find relevant text for answers generated with the locally run Llama 3.2 model.</p>
+                        <p class="project-flow">Local documents → embeddings → FAISS retrieval → Ollama · Llama 3.2</p>
+                        <p class="project-proof">Designed to run locally without sending prompts to a hosted LLM API.</p>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Ollama</span></div>
+                        <div class="project-links"><a class="project-link" href="https://github.com/AdityaSansole/FAISS_RAG_Chat" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
+                    </article>
                 </div>
             </div>
         </section>
