@@ -1,0 +1,171 @@
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuButton && navLinks) {
+	menuButton.addEventListener("click", () => {
+		const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+		menuButton.setAttribute("aria-expanded", String(!isOpen));
+		menuButton.textContent = isOpen ? "Menu" : "Close";
+		navLinks.classList.toggle("is-open", !isOpen);
+	});
+
+	navLinks.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			menuButton.setAttribute("aria-expanded", "false");
+			menuButton.textContent = "Menu";
+			navLinks.classList.remove("is-open");
+		});
+	});
+}
+
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
+
+const contact = window.PORTFOLIO_CONTACT;
+const contactMethods = document.querySelector("#contact-methods");
+const contactSocials = document.querySelector("#contact-socials");
+const copyStatus = document.querySelector("#copy-status");
+
+const contactIcons = {
+	email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
+	phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6.6 3.8 9.4 3l2 4.7-2 1.5a15 15 0 0 0 5.4 5.4l1.5-2 4.7 2-.8 2.8a2 2 0 0 1-2.2 1.5A16.5 16.5 0 0 1 5.1 6a2 2 0 0 1 1.5-2.2Z"/></svg>',
+	copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
+	github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.2 3.26.92.1-.72.39-1.2.71-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>',
+	linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.3 9h3.8v12H3.3V9Zm6.2 0h3.6v1.64h.05A3.95 3.95 0 0 1 16.7 8.7c3.9 0 4.62 2.57 4.62 5.91V21h-3.76v-5.67c0-1.35-.03-3.09-1.88-3.09-1.88 0-2.17 1.47-2.17 2.99V21H9.5V9Z"/></svg>',
+	streamlit: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 10 5.75v2.5L12 16 2 10.25v-2.5L12 2Zm0 2.3L6 7.75l6 3.45 6-3.45-6-3.45ZM2 13.75v-2.5L12 17l10-5.75v2.5L12 19.5 2 13.75Zm0 4v-2.5L12 21l10-5.75v2.5L12 23 2 17.75Z"/></svg>',
+};
+
+function createContactLink({ label, href, icon, className = "contact-method", external = false }) {
+	const link = document.createElement("a");
+	link.className = className;
+	link.href = href;
+	link.setAttribute("aria-label", label);
+	if (external) {
+		link.target = "_blank";
+		link.rel = "noopener noreferrer";
+	}
+	link.innerHTML = `${contactIcons[icon]}<span>${label}</span>`;
+	return link;
+}
+
+if (contact && contactMethods && contactSocials) {
+	const emailHref = `mailto:${contact.email}?subject=${encodeURIComponent("Website Inquiry")}`;
+	const heroEmail = document.querySelector("#hero-email-link");
+	if (heroEmail) heroEmail.href = emailHref;
+
+	contactMethods.append(
+		createContactLink({ label: contact.email, href: emailHref, icon: "email" }),
+		createContactLink({ label: `Call ${contact.phoneDisplay}`, href: `tel:${contact.phoneDial}`, icon: "phone" }),
+	);
+
+	const copyButton = document.createElement("button");
+	copyButton.type = "button";
+	copyButton.className = "contact-method copy-phone";
+	copyButton.setAttribute("aria-label", `Copy phone number ${contact.phoneDisplay}`);
+	copyButton.innerHTML = `${contactIcons.copy}<span>Copy number</span>`;
+	contactMethods.append(copyButton);
+
+	const copyPhoneNumber = async () => {
+		if (copyStatus) copyStatus.textContent = "";
+		try {
+			if (navigator.clipboard && window.isSecureContext) {
+				await navigator.clipboard.writeText(contact.phoneDisplay);
+			} else {
+				const temporaryInput = document.createElement("textarea");
+				temporaryInput.value = contact.phoneDisplay;
+				temporaryInput.setAttribute("readonly", "");
+				temporaryInput.style.position = "fixed";
+				temporaryInput.style.opacity = "0";
+				document.body.append(temporaryInput);
+				temporaryInput.select();
+				const copied = document.execCommand("copy");
+				temporaryInput.remove();
+				if (!copied) throw new Error("Clipboard copy was not permitted");
+			}
+			if (copyStatus) copyStatus.textContent = "Copied!";
+		} catch {
+			if (copyStatus) copyStatus.textContent = "Couldn’t copy automatically. Please select the phone number and copy it.";
+		}
+	};
+	copyButton.addEventListener("click", copyPhoneNumber);
+
+	[
+		{ label: "GitHub", href: contact.profiles.github, icon: "github" },
+		{ label: "LinkedIn", href: contact.profiles.linkedin, icon: "linkedin" },
+		{ label: "Streamlit", href: contact.profiles.streamlit, icon: "streamlit" },
+	].forEach((profile) => {
+		contactSocials.append(createContactLink({
+			...profile,
+			className: "social-link",
+			external: true,
+		}));
+	});
+}
+
+const progressIndicator = document.querySelector("#scroll-progress");
+const backToTopButton = document.querySelector("#back-to-top");
+let scrollUpdateQueued = false;
+
+function updateScrollFeedback() {
+	const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+	const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+	if (progressIndicator) progressIndicator.style.transform = `scaleX(${progress})`;
+	if (backToTopButton) backToTopButton.classList.toggle("is-visible", window.scrollY > 480);
+	scrollUpdateQueued = false;
+}
+
+window.addEventListener("scroll", () => {
+	if (scrollUpdateQueued) return;
+	scrollUpdateQueued = true;
+	window.requestAnimationFrame(updateScrollFeedback);
+}, { passive: true });
+updateScrollFeedback();
+
+if (backToTopButton) {
+	backToTopButton.addEventListener("click", () => {
+		window.scrollTo({ top: 0, behavior: "smooth" });
+	});
+}
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealTargets = document.querySelectorAll("main > .section, .hero-card, .contact-card");
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+	const revealObserver = new IntersectionObserver((entries, observer) => {
+		entries.forEach((entry) => {
+			if (!entry.isIntersecting) return;
+			entry.target.classList.add("is-visible");
+			observer.unobserve(entry.target);
+		});
+	}, { threshold: 0.08 });
+
+	revealTargets.forEach((target) => {
+		target.classList.add("reveal-on-scroll");
+		revealObserver.observe(target);
+	});
+} else {
+	revealTargets.forEach((target) => target.classList.add("is-visible"));
+}
+
+const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const observedSections = sectionLinks
+	.map((link) => document.querySelector(link.getAttribute("href")))
+	.filter(Boolean);
+
+if ("IntersectionObserver" in window && observedSections.length) {
+	const activeSectionObserver = new IntersectionObserver((entries) => {
+		const activeEntry = entries
+			.filter((entry) => entry.isIntersecting)
+			.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+		if (!activeEntry) return;
+
+		sectionLinks.forEach((link) => {
+			if (link.getAttribute("href") === `#${activeEntry.target.id}`) {
+				link.setAttribute("aria-current", "location");
+			} else {
+				link.removeAttribute("aria-current");
+			}
+		});
+	}, { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.15, 0.5] });
+
+	observedSections.forEach((section) => activeSectionObserver.observe(section));
+}

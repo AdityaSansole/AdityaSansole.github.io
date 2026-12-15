@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="Aditya Narayan Sansole — AI/ML and data professional building document intelligence, RAG, and data analysis applications.">
+    <title>Aditya Narayan Sansole — Data & AI/ML Developer</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b0d12;
+            --panel: #11151d;
+            --panel-light: #151a23;
+            --line: #242b36;
+            --text: #f0f3f5;
+            --muted: #9aa5b2;
+            --green: #9be4bf;
+            --cyan: #94d9e8;
+            --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 83% 3%, rgba(32, 75, 67, .18), transparent 32rem), var(--bg);
+            color: var(--text);
+            font: 16px/1.65 var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        .wrap { width: min(1080px, calc(100% - 44px)); margin-inline: auto; }
+        .site-header {
+            position: sticky; top: 0; z-index: 10;
+            border-bottom: 1px solid rgba(36, 43, 54, .82);
+            background: rgba(11, 13, 18, .86); backdrop-filter: blur(16px);
+        }
+        .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .scroll-progress { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--green), var(--cyan)); pointer-events: none; }
+        .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 720; letter-spacing: -.03em; }
+        .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(155, 228, 191, .45); border-radius: 9px; color: var(--green); font: 700 14px var(--mono); }
+        .brand span:last-child { color: var(--muted); font-weight: 500; }
+        .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; }
+        .nav-links a { transition: color .2s ease; }
+        .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+        .nav-links a[aria-current="location"] { color: var(--green); }
+        .nav-contact { border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; color: var(--text) !important; }
+        .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); padding: 8px 11px; cursor: pointer; }
+
+        .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); align-items: center; gap: 76px; padding-block: 91px 83px; }
+        .eyebrow, .section-kicker { color: var(--green); font: 12px/1.5 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+        .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 21px; }
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 13px rgba(155, 228, 191, .65); }
+        h1 { max-width: 720px; margin: 0; font-size: clamp(44px, 7vw, 75px); line-height: 1.04; letter-spacing: -.065em; }
+        h1 span { color: var(--green); }
+        .hero-role { margin: 18px 0 14px; color: #c4cbd2; font-size: clamp(17px, 2.2vw, 21px); letter-spacing: -.025em; }
+        .hero-copy { max-width: 620px; margin: 0; color: var(--muted); font-size: 15px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 43px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 650; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+        .button:hover { transform: translateY(-2px); border-color: #50665d; }
+        .button-primary { border-color: var(--green); background: var(--green); color: #101711; }
+        .button-primary:hover { background: #b4f0d0; }
+        .button-arrow { font-size: 17px; line-height: 1; }
+        .hero-card { position: relative; overflow: hidden; min-height: 297px; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, rgba(22, 30, 37, .98), rgba(15, 19, 26, .95)); box-shadow: 0 22px 65px rgba(0, 0, 0, .22); }
+        .hero-card::after { position: absolute; right: -44px; bottom: -96px; width: 210px; height: 210px; border: 1px solid rgba(155, 228, 191, .16); border-radius: 50%; box-shadow: 0 0 0 25px rgba(155, 228, 191, .025), 0 0 0 52px rgba(155, 228, 191, .02); content: ""; }
+        .card-label { margin: 0; color: var(--muted); font: 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+        .avatar { display: block; width: 104px; height: 128px; margin: 23px 0 17px; border: 1px solid rgba(155, 228, 191, .44); border-radius: 18px; background: linear-gradient(145deg, #253c36, #15211f 70%); color: var(--green); object-fit: cover; object-position: center 22%; }
+        .hero-card h2 { margin: 0; font-size: 20px; letter-spacing: -.035em; }
+        .hero-card p:last-of-type { position: relative; z-index: 1; margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+        .card-status { position: absolute; right: 21px; bottom: 23px; z-index: 1; display: flex; align-items: center; gap: 8px; color: #b9c9bf; font: 11px var(--mono); }
+
+        .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+        .metric { padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: rgba(17, 21, 29, .72); }
+        .metric strong { display: block; color: var(--text); font-size: 16px; letter-spacing: -.035em; }
+        .metric span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+
+        .section { padding-block: 75px; border-top: 1px solid rgba(36, 43, 54, .75); }
+        .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
+        .section-kicker { margin: 0 0 8px; color: var(--cyan); font-size: 11px; }
+        h2.section-title { margin: 0; font-size: clamp(28px, 4vw, 36px); line-height: 1.2; letter-spacing: -.05em; }
+        .section-note { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .skill-card, .timeline-card, .project-card, .education-card, .credential-card { border: 1px solid var(--line); border-radius: 11px; background: linear-gradient(145deg, rgba(18, 22, 30, .98), rgba(15, 18, 25, .98)); }
+        .skill-card { padding: 19px; }
+        .skill-card h3 { margin: 0 0 13px; color: #d3dae0; font: 12px var(--mono); text-transform: lowercase; }
+        .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tag { display: inline-flex; align-items: center; min-height: 26px; padding: 4px 9px; border: 1px solid #29313b; border-radius: 999px; background: #151b24; color: #c1cbd2; font-size: 11px; line-height: 1.3; }
+
+        .timeline { display: grid; gap: 13px; }
+        .timeline-card { padding: 21px 23px; }
+        .timeline-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+        .timeline-top h3, .project-card h3, .credential-card h3, .education-card h3 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+        .timeline-company { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+        .date { flex: 0 0 auto; color: var(--cyan); font: 11px var(--mono); }
+        .timeline-card ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
+        .timeline-card li::before { margin-right: 9px; color: var(--green); content: "↳"; }
+        .timeline-card .tags { margin-top: 15px; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .project-card { display: flex; flex-direction: column; min-height: 270px; padding: 18px; transition: transform .2s ease, border-color .2s ease; }
+        .project-card:hover { transform: translateY(-3px); border-color: #41544d; }
+        .project-icon { display: grid; place-items: center; width: 37px; height: 37px; margin-bottom: 18px; border: 1px solid rgba(155, 228, 191, .25); border-radius: 10px; background: rgba(155, 228, 191, .07); color: var(--green); font: 15px var(--mono); }
+        .project-card p { margin: 8px 0 15px; color: var(--muted); font-size: 12px; }
+        .project-card .tags { margin-top: auto; }
+        .project-link { margin-top: 16px; color: var(--green); font-size: 11px; }
+        .background-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .education-card, .credential-card { padding: 20px; }
+        .education-card .section-kicker { margin-bottom: 12px; }
+        .education-card p, .credential-card p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+        .achievement-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+        .achievement-list li { display: flex; gap: 11px; color: #c4cbd2; font-size: 12px; }
+        .achievement-list span { color: var(--green); font: 11px var(--mono); }
+
+        .contact-section { padding-block: 76px 70px; border-top: 1px solid rgba(36, 43, 54, .75); }
+        .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(23px, 5vw, 42px); border: 1px solid #31423c; border-radius: 14px; background: radial-gradient(ellipse at 90% 50%, rgba(87, 148, 117, .12), transparent 35%), var(--panel); }
+        .contact-card .section-kicker { margin-bottom: 9px; }
+        .contact-card h2 { margin: 0; font-size: clamp(26px, 4vw, 37px); letter-spacing: -.05em; }
+        .contact-card p:not(.section-kicker) { max-width: 510px; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+        .contact-actions { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 17px; }
+        .contact-methods { display: flex; flex-wrap: wrap; gap: 9px; }
+        .contact-method, .social-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 9px; background: rgba(17, 21, 29, .75); color: #d3dae0; font-size: 12px; transition: transform .2s ease, color .2s ease, border-color .2s ease, background .2s ease; }
+        .contact-method:hover, .social-link:hover { transform: translateY(-2px); border-color: #50665d; background: #18201f; color: var(--green); }
+        .contact-method svg, .social-link svg { width: 16px; height: 16px; flex: 0 0 auto; }
+        .contact-socials { display: flex; flex-wrap: wrap; gap: 8px; }
+        .copy-phone { cursor: pointer; }
+        .copy-status { min-height: 18px; margin: -10px 0 0; color: var(--green); font-size: 11px; }
+        .reveal-on-scroll { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+        .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+        .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 9; display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid #3b5148; border-radius: 12px; background: rgba(17, 21, 29, .92); color: var(--green); font-size: 20px; box-shadow: 0 8px 26px rgba(0, 0, 0, .28); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, border-color .2s ease; cursor: pointer; }
+        .back-to-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .back-to-top:hover { border-color: var(--green); }
+        footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 20px 25px; border-top: 1px solid rgba(36, 43, 54, .7); color: #78838e; font-size: 10px; }
+        footer span:last-child { font-family: var(--mono); }
+        :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+        @media (max-width: 760px) {
+            .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 65px 56px; }
+            .hero-card { min-height: 250px; }
+            .avatar { margin-top: 16px; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .section { padding-block: 59px; }
+        }
+        @media (max-width: 560px) {
+            .wrap { width: min(100% - 32px, 1080px); }
+            .nav { min-height: 64px; }
+            .menu-toggle { display: inline-flex; }
+            .nav-links { position: absolute; top: 63px; right: 16px; left: 16px; display: none; align-items: stretch; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 11px; background: #11151d; box-shadow: 0 15px 40px rgba(0, 0, 0, .35); }
+            .nav-links.is-open { display: flex; flex-direction: column; }
+            .nav-links a { padding: 11px 12px; }
+            .nav-contact { margin-top: 4px; }
+            .hero { padding-top: 52px; }
+            .metrics { gap: 7px; }
+            .metric { padding: 11px 9px; }
+            .metric strong { font-size: 14px; }
+            .metric span { font-size: 9px; }
+            .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+            .skills-grid, .projects-grid, .background-grid { grid-template-columns: 1fr; }
+            .timeline-card { padding: 18px; }
+            .timeline-top { flex-direction: column; gap: 5px; }
+            .contact-card { align-items: flex-start; flex-direction: column; }
+            .back-to-top { right: 14px; bottom: 14px; }
+            footer { flex-direction: column; gap: 5px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+            .reveal-on-scroll { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+        <nav class="nav wrap" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Aditya Narayan Sansole home"><span class="brand-mark">AS</span><span>aditya.sansole</span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            <div class="nav-links" id="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a class="nav-contact" href="Aditya_Sansole_Resume101.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero wrap" id="home" aria-labelledby="hero-title">
+            <div>
+                <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Data science · AI/ML · Python development</p>
+                <h1 id="hero-title">Aditya Narayan <span>Sansole.</span></h1>
+                <p class="hero-role">I build practical data and AI applications.</p>
+                <p class="hero-copy">Electronics & Telecommunication Engineering graduate with hands-on experience in Python data analysis, backend APIs, and generative AI. I’ve built document intelligence and RAG applications and enjoy turning complex data into useful, dependable tools.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" id="hero-email-link" href="#contact">Get in touch <span class="button-arrow" aria-hidden="true">↗</span></a>
+                    <a class="button" href="#projects">View my work <span class="button-arrow" aria-hidden="true">↓</span></a>
+                    <a class="button" href="Aditya_Sansole_Resume101.pdf" target="_blank" rel="noreferrer">View résumé <span class="button-arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <div class="metrics" aria-label="Portfolio highlights">
+                    <div class="metric"><strong>3</strong><span>Internship experiences</span></div>
+                    <div class="metric"><strong>~60%</strong><span>Faster data preparation</span></div>
+                    <div class="metric"><strong>B.Tech</strong><span>Graduated · 2026</span></div>
+                </div>
+            </div>
+            <aside class="hero-card" aria-label="Developer profile card">
+                <p class="card-label">A little about me</p>
+                <img class="avatar" src="my%20img.png" alt="Portrait of Aditya Narayan Sansole" width="104" height="128">
+                <h2>Aditya Narayan Sansole</h2>
+                <p>Data & AI/ML developer · Maharashtra, India</p>
+                <div class="card-status"><span class="status-dot" aria-hidden="true"></span> Available for opportunities</div>
+            </aside>
+        </section>
+
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-head">
+                    <div><p class="section-kicker">// ABOUT ME</p><h2 class="section-title">Curious by nature. Builder by choice.</h2></div>
+                    <p class="section-note">An engineering graduate exploring data science, applied machine learning, and generative AI.</p>
+                </div>
+                <p class="hero-copy">My experience spans exploratory data analysis, REST API development, and training-program coordination. Recently, I’ve focused on document AI: combining OCR, language models, embeddings, and vector search to build applications that help people find and structure information. I’m seeking opportunities in data science, data analytics, or AI/ML engineering.</p>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <div class="wrap">
+                    <div class="section-head"><div><p class="section-kicker">// TOOLKIT</p><h2 class="section-title">Skills & technologies</h2></div><p class="section-note">Tools and methods used across my data, AI, and backend projects.</p></div>
+                <div class="skills-grid">
+                    <article class="skill-card"><h3>languages & data science</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">EDA</span><span class="tag">Statistical testing</span></div></article>
+                    <article class="skill-card"><h3>generative ai & retrieval</h3><div class="tags"><span class="tag">RAG</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">LangChain</span><span class="tag">Ollama · Llama 3.2</span><span class="tag">Prompt engineering</span><span class="tag">OpenAI & Anthropic APIs</span></div></article>
+                    <article class="skill-card"><h3>backend & data engineering</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Django</span><span class="tag">REST APIs</span><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">JSON</span></div></article>
+                    <article class="skill-card"><h3>visualization & developer tools</h3><div class="tags"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Folium</span><span class="tag">Streamlit</span><span class="tag">Git & GitHub</span><span class="tag">Postman</span><span class="tag">Pytest</span><span class="tag">Jupyter</span></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="wrap">
+                    <div class="section-head"><div><p class="section-kicker">// EXPERIENCE</p><h2 class="section-title">Internships & experience</h2></div><p class="section-note">Data analysis, software development, and training-program support.</p></div>
+                <div class="timeline">
+                    <article class="timeline-card">
+                        <div class="timeline-top"><div><h3>Data Analysis Intern · Cognifyz Technologies</h3><p class="timeline-company">Data analysis internship</p></div><span class="date">OCT 2025 — NOV 2025</span></div>
+                        <ul><li>Cleaned and standardized datasets with Python and Pandas, reducing data-preparation time by approximately 60%.</li><li>Performed exploratory analysis on restaurant ratings, pricing, delivery, distributions, anomalies, and correlations.</li><li>Created Matplotlib and Seaborn visualizations to communicate metric summaries and findings.</li></ul>
+                        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+                    </article>
+                    <article class="timeline-card">
+                        <div class="timeline-top"><div><h3>Training Program Intern · DBATU Forum of Innovation, Incubation & Enterprise</h3><p class="timeline-company">Training coordination, records, and reporting</p></div><span class="date">MAY 2025 — NOV 2025</span></div>
+                        <ul><li>Coordinated training logistics with trainers and participants, including venues, equipment, and materials.</li><li>Maintained attendance, feedback records, and the centre’s internal database.</li><li>Analyzed participant feedback and prepared program reports and improvement recommendations.</li></ul>
+                        <div class="tags"><span class="tag">Program coordination</span><span class="tag">Data reporting</span><span class="tag">Feedback analysis</span></div>
+                    </article>
+                    <article class="timeline-card">
+                        <div class="timeline-top"><div><h3>Software Developer Intern · Millionminds</h3><p class="timeline-company">Backend and database development</p></div><span class="date">NOV 2024 — DEC 2024</span></div>
+                        <ul><li>Designed normalized MySQL schemas to support data integrity and efficient querying.</li><li>Implemented backend API routing and optimized queries for REST-based data exchange.</li></ul>
+                        <div class="tags"><span class="tag">MySQL</span><span class="tag">REST APIs</span><span class="tag">Backend development</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="wrap">
+                    <div class="section-head"><div><p class="section-kicker">// SELECTED WORK</p><h2 class="section-title">Selected projects</h2></div><p class="section-note">Document intelligence, private document search, and computer-vision monitoring.</p></div>
+                <div class="projects-grid">
+                      <article class="project-card"><div class="project-icon" aria-hidden="true">01</div><h3>PaperPulse AI</h3><p>Document intelligence platform that combines OCR and language models to extract structured data from Indian identity documents and invoices. Includes asynchronous FastAPI endpoints and a web upload/review interface.</p><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Tesseract OCR</span><span class="tag">Gemini / Groq</span></div><a class="project-link" href="https://paperpulse-ai-axkdvf4mupbuwfwtbp69d9.streamlit.app/" target="_blank" rel="noreferrer">Live Streamlit app ↗</a><a class="project-link" href="https://github.com/AdityaSansole/paperpulse-ai" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
+                      <article class="project-card"><div class="project-icon" aria-hidden="true">02</div><h3>Document AI · Secure RAG</h3><p>Multi-user document Q&A for PDF, DOCX, CSV, XLSX, TXT, and JSON. Uses per-user FAISS indexes and grounded retrieval, with protected sessions, CSRF safeguards, and persistent chat history.</p><div class="tags"><span class="tag">Flask</span><span class="tag">FAISS</span><span class="tag">Sentence Transformers</span><span class="tag">Groq</span><span class="tag">SQLite</span></div><a class="project-link" href="https://document-ai-m7thavf5yobe64toalgfwk.streamlit.app/" target="_blank" rel="noreferrer">Live Streamlit app ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Document-_ai" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
+                      <article class="project-card"><div class="project-icon" aria-hidden="true">03</div><h3>Drone Security Analyst</h3><p>Security monitoring prototype that analyzes simulated frames and telemetry, tracks entities, groups alerts into incidents, and supports searchable event history and follow-up questions.</p><div class="tags"><span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">Streamlit</span><span class="tag">SQLite</span></div><a class="project-link" href="https://drone-security-analyst-1-wouqzxx6tk7qzjcx5gaj6f.streamlit.app/" target="_blank" rel="noreferrer">Live Streamlit app ↗</a><a class="project-link" href="https://github.com/AdityaSansole/Drone-security-analyst-1" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
+                    <article class="project-card"><div class="project-icon" aria-hidden="true">04</div><h3>Restaurant Data Analysis</h3><p>Exploratory analysis of a global restaurant dataset to uncover market trends, customer ratings, pricing patterns, and chain performance using Python visualizations.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div><a class="project-link" href="https://github.com/AdityaSansole/Cognifyz_Data-Analysis_Internship" target="_blank" rel="noreferrer">GitHub repository ↗</a></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="background">
+            <div class="wrap">
+                    <div class="section-head"><div><p class="section-kicker">// BACKGROUND</p><h2 class="section-title">Education</h2></div><p class="section-note">Engineering foundation with a focus on practical data and software projects.</p></div>
+                <div class="background-grid">
+                    <article class="education-card"><p class="section-kicker">EDUCATION</p><h3>B.Tech · Electronics & Telecommunication Engineering</h3><p>Dr. Babasaheb Ambedkar Technological University (DBATU), Maharashtra</p><p>Graduated 2026</p></article>
+                    <article class="credential-card"><p class="section-kicker">FOCUS AREAS</p><ul class="achievement-list"><li><span>01</span> Data cleaning, exploratory analysis, and visualization.</li><li><span>02</span> Retrieval-augmented generation and document intelligence.</li><li><span>03</span> Backend APIs, relational data, and practical ML solutions.</li></ul></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="wrap">
+                <div class="contact-card">
+                                        <div><p class="section-kicker">// GET IN TOUCH</p><h2>Let’s build something useful.</h2><p>Open to opportunities in data science, data analytics, and AI/ML engineering. Reach out to discuss a role, project, or collaboration.</p></div>
+                                        <div class="contact-actions" id="contact-actions" aria-label="Contact and social links">
+                                                <div class="contact-methods" id="contact-methods"></div>
+                                                <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+                                                <nav class="contact-socials" id="contact-socials" aria-label="Social profiles"></nav>
+                                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+    <footer class="wrap"><span>Built with care · Aditya Narayan Sansole · <span id="year"></span></span><span>MAHARASHTRA, INDIA</span></footer>
+    <script src="contact-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
